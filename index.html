@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VinteBrava Wealth — Multi Family Office Independente</title>
+<meta name="description" content="VinteBrava Wealth. Discrição na gestão. Excelência nos resultados. Multi Family Office independente para famílias empresárias.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root{
+    --green-primary:#0d7a5f;
+    --green-deep:#062a20;
+    --green-mid:#0a5847;
+    --ivory:#f4efe1;
+    --ivory-dim:#e8e0cb;
+    --gold:#c9a15a;
+    --gold-bright:#dcb977;
+    --sage:#a7c9ba;
+    --ink:#0a1512;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--green-primary);
+    color:var(--ivory);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .vb-serif{ font-family:'Fraunces', serif; }
+  .vb-mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.08em; }
+
+  .vb-heading{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    letter-spacing:-0.03em;
+    line-height:1.05;
+  }
+
+  .vb-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+
+  /* grain / noise texture */
+  .vb-grain{
+    position:absolute; inset:0; pointer-events:none;
+    opacity:0.05; mix-blend-mode:overlay;
+  }
+
+  .vb-section-green{ background:var(--green-primary); color:var(--ivory); }
+  .vb-section-deep{ background:var(--green-deep); color:var(--ivory); }
+  .vb-section-mid{ background:var(--green-mid); color:var(--ivory); }
+  .vb-section-ivory{ background:var(--ivory); color:var(--ink); }
+
+  .vb-rule{
+    height:1px;
+    background:linear-gradient(90deg, var(--gold) 0%, transparent 70%);
+  }
+  .vb-rule-center{
+    height:1px; width:64px;
+    background:var(--gold);
+  }
+
+  /* buttons */
+  .vb-btn{
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    padding:0.95rem 1.7rem;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    color:var(--ivory);
+    background:transparent;
+    transition:transform 0.45s cubic-bezier(.16,1,.3,1), box-shadow 0.45s cubic-bezier(.16,1,.3,1), background 0.45s cubic-bezier(.16,1,.3,1), color 0.45s cubic-bezier(.16,1,.3,1);
+    position:relative;
+    text-decoration:none;
+    cursor:pointer;
+  }
+  .vb-btn:hover{
+    background:var(--gold);
+    color:var(--ink);
+    transform:translateY(-2px);
+    box-shadow:0 14px 36px -12px rgba(201,161,90,0.55);
+  }
+  .vb-btn:active{ transform:translateY(0px); }
+  .vb-btn:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+
+  .vb-btn-dark{
+    border-color:var(--green-deep);
+    color:var(--ink);
+  }
+  .vb-btn-dark:hover{
+    background:var(--green-deep);
+    color:var(--ivory);
+    box-shadow:0 14px 36px -12px rgba(6,42,32,0.45);
+  }
+
+  /* nav */
+  .vb-nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    transition:background 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+    border-bottom:1px solid transparent;
+  }
+  .vb-nav.vb-scrolled{
+    background:rgba(6,42,32,0.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(201,161,90,0.18);
+  }
+  .vb-navlink{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sage);
+    text-decoration:none;
+    position:relative;
+    padding-bottom:3px;
+    transition:color 0.35s ease;
+  }
+  .vb-navlink::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--gold); transition:width 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  .vb-navlink:hover{ color:var(--ivory); }
+  .vb-navlink:hover::after{ width:100%; }
+  .vb-navlink:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:4px; }
+
+  /* rings signature */
+  .vb-rings{
+    position:absolute;
+    pointer-events:none;
+  }
+  .vb-rings circle{
+    fill:none;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: vb-draw 2.6s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes vb-draw{
+    to{ stroke-dashoffset:0; }
+  }
+
+  .vb-rings-hero{
+    transform-origin:center center;
+    animation: vb-breathe 8s ease-in-out infinite;
+  }
+  @keyframes vb-breathe{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.11); }
+  }
+
+  /* reveal on scroll */
+  .vb-reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.9s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1);
+  }
+  .vb-reveal.vb-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+  .vb-reveal-delay-1{ transition-delay:0.1s; }
+  .vb-reveal-delay-2{ transition-delay:0.22s; }
+  .vb-reveal-delay-3{ transition-delay:0.34s; }
+  .vb-reveal-delay-4{ transition-delay:0.46s; }
+
+  /* specialty index list */
+  .vb-spec-item{
+    border-top:1px solid rgba(244,239,225,0.14);
+    padding:1.35rem 0;
+    display:flex; align-items:baseline; gap:1rem;
+    transition:padding-left 0.4s cubic-bezier(.16,1,.3,1), border-color 0.4s ease;
+  }
+  .vb-spec-item:hover{
+    padding-left:0.6rem;
+    border-color:rgba(201,161,90,0.5);
+  }
+  .vb-spec-mark{
+    width:7px; height:7px; border-radius:999px;
+    background:var(--gold);
+    flex-shrink:0;
+    transition:transform 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  .vb-spec-item:hover .vb-spec-mark{ transform:scale(1.6); }
+
+  /* differentiator card */
+  .vb-diff-card{
+    transition:transform 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  .vb-diff-card:hover{ transform:translateY(-4px); }
+
+  /* value word */
+  .vb-value{
+    transition:color 0.35s ease, opacity 0.35s ease;
+  }
+  .vb-value:hover{ color:var(--gold-bright); }
+
+  /* banker card */
+  .vb-banker-card{
+    background:linear-gradient(155deg, rgba(244,239,225,0.06), rgba(244,239,225,0.015));
+    border:1px solid rgba(201,161,90,0.28);
+    border-radius:18px;
+    box-shadow:0 40px 80px -40px rgba(0,0,0,0.55), 0 0 0 1px rgba(244,239,225,0.03) inset;
+  }
+
+  .vb-avatar{
+    background:linear-gradient(150deg, rgba(201,161,90,0.35), rgba(201,161,90,0.05));
+    border:1px solid rgba(201,161,90,0.4);
+  }
+
+  /* mobile menu */
+  .vb-mobile-menu{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  .vb-mobile-menu.vb-open{ max-height:320px; box-shadow:0 24px 40px -20px rgba(0,0,0,0.5); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+    .vb-reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- hidden SVG defs: grain filter -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="vb-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<header class="vb-nav" id="vb-nav">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+    <a href="#topo" class="flex items-center gap-3" aria-label="VinteBrava Wealth — início">
+      <svg viewBox="0 0 90 110" width="30" height="37" aria-hidden="true">
+        <g>
+          <path d="M20,10 L20,100" stroke="#dcb977" stroke-width="4" stroke-linecap="round"/>
+          <path d="M20,100 L55,65 L90,65" fill="none" stroke="#dcb977" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20,65 L45,40 L90,40" fill="none" stroke="#dcb977" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20,30 L35,15 L75,15" fill="none" stroke="#dcb977" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="90" cy="40" r="3.5" fill="#dcb977"/>
+        </g>
+      </svg>
+      <span class="flex flex-col leading-none">
+        <span class="vb-serif" style="font-size:1.28rem; font-weight:500; color:var(--ivory); letter-spacing:0.01em;">VinteBrava</span>
+        <span class="vb-mono" style="font-size:0.6rem; color:var(--gold); letter-spacing:0.32em; margin-top:2px;">WEALTH</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-10">
+      <a href="#especialidades" class="vb-navlink">Especialidades</a>
+      <a href="#diferenciais" class="vb-navlink">Diferenciais</a>
+      <a href="#valores" class="vb-navlink">Valores</a>
+      <a href="#contato" class="vb-navlink">Contato</a>
+    </nav>
+
+    <a href="#contato" class="vb-btn hidden md:inline-flex">Fale com o banker</a>
+
+    <button id="vb-menu-btn" class="md:hidden text-[var(--ivory)]" aria-label="Abrir menu" aria-expanded="false" aria-controls="vb-mobile-menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+
+  <div id="vb-mobile-menu" class="vb-mobile-menu md:hidden px-6" style="background:var(--green-deep);">
+    <div class="flex flex-col gap-5 py-6">
+      <a href="#especialidades" class="vb-navlink">Especialidades</a>
+      <a href="#diferenciais" class="vb-navlink">Diferenciais</a>
+      <a href="#valores" class="vb-navlink">Valores</a>
+      <a href="#contato" class="vb-navlink">Contato</a>
+      <a href="#contato" class="vb-btn w-fit mt-2">Fale com o banker</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="topo" class="vb-section-green relative overflow-hidden">
+  <div class="vb-grain" style="filter:url(#vb-noise)"></div>
+
+  <!-- background growth rings signature -->
+  <svg class="vb-rings vb-rings-hero" style="right:-12%; top:8%; width:min(64vw,760px); height:min(64vw,760px); opacity:0.5;" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="300" r="120" stroke="#dcb977" stroke-width="1"/>
+    <circle cx="300" cy="300" r="180" stroke="#a7c9ba" stroke-width="1" style="animation-delay:0.15s"/>
+    <circle cx="300" cy="300" r="240" stroke="#dcb977" stroke-width="1" style="animation-delay:0.3s"/>
+    <circle cx="300" cy="300" r="290" stroke="#a7c9ba" stroke-width="0.75" style="animation-delay:0.45s"/>
+  </svg>
+
+  <div class="relative max-w-[1280px] mx-auto px-6 md:px-10 pt-40 pb-28 md:pt-56 md:pb-40">
+    <p class="vb-eyebrow vb-reveal vb-visible" style="color:var(--gold);">Multi Family Office Independente</p>
+
+    <h1 class="vb-heading vb-reveal vb-visible vb-reveal-delay-1 mt-6" style="font-size:clamp(2.6rem, 6vw, 5.4rem); max-width:16ch;">
+      Discrição na gestão.<br>
+      <em style="font-style:italic; color:var(--sage);">Excelência</em> nos resultados.
+    </h1>
+
+    <div class="vb-rule-center my-8 vb-reveal vb-visible vb-reveal-delay-2"></div>
+
+    <p class="vb-reveal vb-visible vb-reveal-delay-2 max-w-[46ch]" style="font-size:1.05rem; color:var(--sage);">
+      Coordenamos investimentos, sucessão, governança e proteção patrimonial de famílias empresárias em uma única estratégia — com arquitetura aberta e absoluta confidencialidade.
+    </p>
+
+    <div class="mt-11 flex flex-wrap items-center gap-5 vb-reveal vb-visible vb-reveal-delay-3">
+      <a href="#contato" class="vb-btn">Fale com o banker</a>
+      <a href="#especialidades" class="vb-mono text-xs" style="color:var(--sage); letter-spacing:0.12em; text-decoration:none; border-bottom:1px solid rgba(167,201,186,0.35); padding-bottom:2px;">
+        Ver especialidades ↓
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MISSÃO ===================== -->
+<section class="vb-section-ivory relative">
+  <div class="max-w-[880px] mx-auto px-6 md:px-10 py-24 md:py-32 text-center">
+    <p class="vb-eyebrow vb-reveal" style="color:var(--green-primary);">Missão</p>
+    <p class="vb-heading vb-reveal vb-reveal-delay-1 mt-7" style="font-style:italic; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.5; color:var(--ink);">
+      "Preservar, estruturar e potencializar o patrimônio de famílias empresárias por meio de soluções integradas, governança patrimonial e planejamento estratégico — garantindo segurança, eficiência e continuidade entre gerações."
+    </p>
+  </div>
+</section>
+
+<!-- ===================== ESPECIALIDADES ===================== -->
+<section id="especialidades" class="vb-section-deep relative overflow-hidden">
+  <svg class="vb-rings" style="left:-16%; bottom:-18%; width:520px; height:520px; opacity:0.22;" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="300" r="150" stroke="#a7c9ba" stroke-width="1"/>
+    <circle cx="300" cy="300" r="230" stroke="#dcb977" stroke-width="1" style="animation-delay:0.2s"/>
+    <circle cx="300" cy="300" r="290" stroke="#a7c9ba" stroke-width="0.75" style="animation-delay:0.4s"/>
+  </svg>
+
+  <div class="relative max-w-[1280px] mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+      <div>
+        <p class="vb-eyebrow vb-reveal" style="color:var(--gold);">Especialidades</p>
+        <h2 class="vb-heading vb-reveal vb-reveal-delay-1 mt-5" style="font-size:clamp(1.9rem,3.6vw,3rem);">
+          Dez frentes,<br>uma única estratégia.
+        </h2>
+      </div>
+      <p class="vb-reveal vb-reveal-delay-2 max-w-[36ch]" style="color:var(--sage); font-size:0.95rem;">
+        Cada especialidade é coordenada em conjunto com as demais — nunca isoladamente — para que investimentos, sucessão e proteção patrimonial avancem no mesmo ritmo.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-16 vb-reveal vb-reveal-delay-2">
+      <div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Renda Fixa</span></div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Renda Variável</span></div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Multimercado</span></div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Previdência</span></div>
+        <div class="vb-spec-item" style="border-bottom:1px solid rgba(244,239,225,0.14);"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Sucessório / Holding</span></div>
+      </div>
+      <div>
+        <div class="vb-spec-item md:border-t-0"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Internacional / Offshore</span></div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Câmbio &amp; Hedge</span></div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Imobiliário</span></div>
+        <div class="vb-spec-item"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Crédito Privado</span></div>
+        <div class="vb-spec-item" style="border-bottom:1px solid rgba(244,239,225,0.14);"><span class="vb-spec-mark"></span><span class="vb-serif" style="font-size:1.15rem;">Private Equity</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIFERENCIAIS + PÚBLICO-ALVO ===================== -->
+<section id="diferenciais" class="vb-section-ivory relative">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10 py-24 md:py-32">
+    <p class="vb-eyebrow vb-reveal" style="color:var(--green-primary);">Diferenciais</p>
+    <h2 class="vb-heading vb-reveal vb-reveal-delay-1 mt-5 mb-16" style="font-size:clamp(1.9rem,3.6vw,3rem); color:var(--ink); max-width:20ch;">
+      Coordenação completa do patrimônio familiar.
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-10 md:gap-8">
+      <div class="vb-diff-card vb-reveal vb-reveal-delay-1" style="border-top:1px solid rgba(13,122,95,0.25); padding-top:1.75rem;">
+        <span class="vb-mono" style="color:var(--green-primary); font-size:0.72rem;">ARQUITETURA ABERTA</span>
+        <h3 class="vb-serif mt-4" style="font-size:1.3rem; color:var(--ink);">Atuação independente</h3>
+        <p class="mt-3" style="color:#4a5852; font-size:0.95rem;">Sem vínculo com produtos proprietários — a escolha de gestores e ativos é orientada exclusivamente pelo interesse da família.</p>
+      </div>
+      <div class="vb-diff-card vb-reveal vb-reveal-delay-2" style="border-top:1px solid rgba(13,122,95,0.25); padding-top:1.75rem;">
+        <span class="vb-mono" style="color:var(--green-primary); font-size:0.72rem;">VISÃO ÚNICA</span>
+        <h3 class="vb-serif mt-4" style="font-size:1.3rem; color:var(--ink);">Coordenação completa</h3>
+        <p class="mt-3" style="color:#4a5852; font-size:0.95rem;">Investimentos, sucessão, governança e estrutura societária tratados como uma só estratégia — nunca em silos separados.</p>
+      </div>
+      <div class="vb-diff-card vb-reveal vb-reveal-delay-3" style="border-top:1px solid rgba(13,122,95,0.25); padding-top:1.75rem;">
+        <span class="vb-mono" style="color:var(--green-primary); font-size:0.72rem;">CONTINUIDADE</span>
+        <h3 class="vb-serif mt-4" style="font-size:1.3rem; color:var(--ink);">Proteção patrimonial</h3>
+        <p class="mt-3" style="color:#4a5852; font-size:0.95rem;">Cada decisão é pensada para preservar o patrimônio e sustentar sua transição segura entre gerações.</p>
+      </div>
+    </div>
+
+    <div class="mt-24 pt-16 grid md:grid-cols-[1.3fr_0.7fr] gap-12 items-start" style="border-top:1px solid rgba(13,122,95,0.18);">
+      <div class="vb-reveal">
+        <p class="vb-eyebrow" style="color:var(--green-primary);">Para quem</p>
+        <p class="vb-serif mt-5" style="font-size:1.35rem; line-height:1.55; color:var(--ink); max-width:42ch;">
+          Famílias empresárias, investidores e detentores de patrimônio relevante que buscam um parceiro estratégico para coordenar investimentos, sucessão, governança e proteção patrimonial — com absoluta discrição e alinhamento de interesses.
+        </p>
+      </div>
+      <div class="vb-reveal vb-reveal-delay-1 md:text-right">
+        <p class="vb-eyebrow" style="color:var(--green-primary);">Patrimônio investível</p>
+        <p class="vb-mono mt-4" style="font-size:clamp(2rem,4vw,2.8rem); color:var(--ink); letter-spacing:0;">R$2M–R$10M</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VALORES ===================== -->
+<section id="valores" class="vb-section-mid relative overflow-hidden">
+  <div class="relative max-w-[1280px] mx-auto px-6 md:px-10 py-24 md:py-32 text-center">
+    <p class="vb-eyebrow vb-reveal" style="color:var(--gold);">Valores</p>
+    <h2 class="vb-heading vb-reveal vb-reveal-delay-1 mt-5 mb-14" style="font-size:clamp(1.9rem,3.6vw,3rem);">
+      O que sustenta cada decisão.
+    </h2>
+
+    <div class="flex flex-wrap justify-center gap-x-3 gap-y-4 vb-reveal vb-reveal-delay-2 max-w-[760px] mx-auto">
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Ética</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Transparência</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Visão de Longo Prazo</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Exclusividade</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Responsabilidade</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Integridade</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Confidencialidade</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Estratégia</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Excelência</span>
+      <span class="vb-mono self-center" style="color:var(--sage); font-size:0.9rem;">·</span>
+      <span class="vb-value vb-serif" style="font-size:1.4rem; font-style:italic; color:var(--ivory);">Legado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISÃO (transição) ===================== -->
+<section class="vb-section-ivory relative">
+  <div class="max-w-[760px] mx-auto px-6 md:px-10 py-20 md:py-24 text-center">
+    <p class="vb-serif vb-reveal" style="font-style:italic; font-size:clamp(1.2rem,2.4vw,1.6rem); line-height:1.6; color:var(--ink);">
+      "Construir legados duradouros por meio de uma gestão patrimonial sofisticada, tornando-nos a escolha natural de famílias e empresários que valorizam confiança, discrição e perpetuidade."
+    </p>
+    <p class="vb-mono mt-6 vb-reveal vb-reveal-delay-1" style="font-size:0.68rem; letter-spacing:0.24em; color:var(--green-primary);">VISÃO</p>
+  </div>
+</section>
+
+<!-- ===================== CONTATO / BANKER ===================== -->
+<section id="contato" class="vb-section-deep relative overflow-hidden">
+  <svg class="vb-rings" style="right:-14%; top:-10%; width:560px; height:560px; opacity:0.25;" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="300" r="140" stroke="#dcb977" stroke-width="1"/>
+    <circle cx="300" cy="300" r="210" stroke="#a7c9ba" stroke-width="1" style="animation-delay:0.2s"/>
+    <circle cx="300" cy="300" r="270" stroke="#dcb977" stroke-width="0.75" style="animation-delay:0.4s"/>
+  </svg>
+
+  <div class="relative max-w-[1280px] mx-auto px-6 md:px-10 py-24 md:py-32">
+    <div class="text-center max-w-[560px] mx-auto mb-16 vb-reveal">
+      <p class="vb-eyebrow" style="color:var(--gold);">Fale com seu banker</p>
+      <h2 class="vb-heading mt-5" style="font-size:clamp(1.9rem,3.6vw,3rem);">
+        Uma conversa, sem compromisso.
+      </h2>
+    </div>
+
+    <div class="vb-banker-card max-w-[720px] mx-auto p-8 md:p-12 vb-reveal vb-reveal-delay-1">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8 text-center sm:text-left">
+        <div class="vb-avatar w-24 h-24 rounded-full flex items-center justify-center flex-shrink-0">
+          <span class="vb-serif" style="font-size:1.8rem; color:var(--gold-bright);">AM</span>
+        </div>
+        <div class="flex-1">
+          <h3 class="vb-serif" style="font-size:1.5rem; color:var(--ivory);">Alefe Carlos de Moraes</h3>
+          <p class="vb-mono mt-1" style="font-size:0.7rem; letter-spacing:0.18em; color:var(--gold);">BANKER · VINTEBRAVA WEALTH</p>
+
+          <div class="mt-6 flex flex-col gap-2" style="color:var(--sage); font-size:0.92rem;">
+            <a href="mailto:consultor.alefe@gmail.com" class="hover:opacity-80 transition-opacity" style="color:var(--sage); text-decoration:none; width:fit-content;">consultor.alefe@gmail.com</a>
+            <a href="tel:+5561995522772" class="hover:opacity-80 transition-opacity" style="color:var(--sage); text-decoration:none; width:fit-content;">+55 (61) 99552-2772</a>
+          </div>
+
+          <a href="https://wa.me/5561995522772" target="_blank" rel="noopener" class="vb-btn mt-8">Agendar conversa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="vb-section-deep relative" style="border-top:1px solid rgba(201,161,90,0.16);">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-10 py-14 flex flex-col md:flex-row items-center md:items-end justify-between gap-8">
+    <div class="text-center md:text-left">
+      <div class="flex items-center justify-center md:justify-start gap-2">
+        <span class="vb-serif" style="font-size:1.1rem; color:var(--ivory);">VinteBrava</span>
+        <span class="vb-mono" style="font-size:0.56rem; color:var(--gold); letter-spacing:0.28em;">WEALTH</span>
+      </div>
+      <p class="vb-mono mt-3" style="font-size:0.68rem; color:var(--sage); letter-spacing:0.06em;">Discrição na gestão. Excelência nos resultados.</p>
+    </div>
+
+    <nav class="flex flex-wrap justify-center gap-x-8 gap-y-3">
+      <a href="#especialidades" class="vb-navlink">Especialidades</a>
+      <a href="#diferenciais" class="vb-navlink">Diferenciais</a>
+      <a href="#valores" class="vb-navlink">Valores</a>
+      <a href="#contato" class="vb-navlink">Contato</a>
+    </nav>
+  </div>
+  <div class="border-t px-6 md:px-10 py-6" style="border-color:rgba(201,161,90,0.1);">
+    <p class="vb-mono text-center md:text-left max-w-[1280px] mx-auto" style="font-size:0.62rem; color:rgba(167,201,186,0.55); letter-spacing:0.04em;">
+      © 2026 VinteBrava Wealth. Todas as informações são tratadas com confidencialidade.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // nav background on scroll
+  const nav = document.getElementById('vb-nav');
+  const onScroll = () => {
+    if(window.scrollY > 40){ nav.classList.add('vb-scrolled'); }
+    else{ nav.classList.remove('vb-scrolled'); }
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // mobile menu toggle
+  const menuBtn = document.getElementById('vb-menu-btn');
+  const mobileMenu = document.getElementById('vb-mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('vb-open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('vb-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.vb-reveal:not(.vb-visible)');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('vb-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -60px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('vb-visible'));
+  }
+</script>
+
+</body>
+</html>
